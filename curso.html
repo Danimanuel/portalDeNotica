@@ -1,0 +1,540 @@
+<!doctype html>
+
+<html class="light" lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Cursos | Instituto Politécnico Ndoviewa</title>
+   <link rel="stylesheet" href="css/output.css">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Public+Sans:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+   
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      body {
+        background-color: #f7f9ff;
+      }
+      #overlay {
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.603), rgba(0, 0, 0, 0.452)),
+        url('img/fun11.jpg');
+
+    background-size: cover;
+    background-position:  -20%;
+    background-repeat: no-repeat;
+    height: 55vh;
+}
+    </style>
+  </head>
+  <body class="font-body-md text-on-surface">
+    <!-- TopNavBar -->
+    <nav
+      class="fixed top-0 w-full z-50 bg-surface/95 backdrop-blur-md px-margin-page py-4 flex justify-between items-center  mx-auto border-b border-outline-variant"
+    >
+      <div class="flex items-center gap-12">
+        <a
+          class="font-headline-md text-primary font-bold tracking-tight"
+          href="#"
+          >IPN</a
+        >    <button id="menu-toggle" class=" md:hidden text-on-surface-variant text-2xl">
+  ☰
+</button>
+        <div id="menu" class="hidden md:flex gap-8 items-center">
+          <a
+            class="text-primary border-b-2 border-primary pb-1 font-bold font-label-sm text-label-sm"
+            href="#"
+            >Cursos</a
+          >
+          <a
+            class="text-on-surface-variant font-medium font-label-sm text-label-sm hover:text-primary transition-colors duration-200"
+            href="sobre.php"
+            >Sobre Nós</a
+          >
+          <a
+            class="text-on-surface-variant font-medium font-label-sm text-label-sm hover:text-primary transition-colors duration-200"
+            href="index.php"
+            >Notícias</a
+          >
+          <a
+            class="text-on-surface-variant font-medium font-label-sm text-label-sm hover:text-primary transition-colors duration-200"
+            href="contactos.html"
+            >Contacto</a
+          >
+        </div>
+      </div>
+      <div class="flex items-center gap-6">
+       
+      </div>
+    </nav>
+    <!-- Main Content -->
+    <main class="pt-[70px]">
+      <!-- Hero Section -->
+      <section id="overlay" class="relative w-full h-[400px] overflow-hidden">
+        <div
+          class="absolute inset-0 text-white to-transparent flex items-center px-margin-page"
+        >
+          <div class="max-w-container-max mx-auto w-full">
+            <h1
+              class="font-display-lg text-display-lg font-bold text-on-primary mb-stack-md max-w-2xl"
+            >
+              Invista no Seu Futuro Académico
+            </h1>
+            <p class="font-body-lg text-body-lg text-primary-fixed max-w-xl">
+              Descubra a nossa oferta formativa de excelência, desenhada para
+              formar os líderes e inovadores de amanhã.
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- Filter and Listing Container -->
+      <div class="max-w-container-max mx-auto px-margin-page py-stack-xl">
+        <!-- Filter Section -->
+        <div
+          class="flex flex-col md:flex-row justify-between items-start md:items-center mb-stack-xl gap-stack-md"
+        >
+          <div>
+            <h2 class="font-headline-lg text-headline-lg text-primary mb-2">
+              Oferta Formativa
+            </h2>
+            <p class="font-body-md text-on-surface-variant">
+              Explore os cursos disponíveis e encontre a sua vocação.
+            </p>
+            <br>
+          </div>
+          <div class="flex flex-wrap gap-stack-sm">
+            <button
+              class="px-6 py-2 bg-secondary text-on-secondary rounded-full font-label-sm text-label-sm"
+            >
+              Todos
+            </button>
+            <button
+              class="px-6 py-2 border border-secondary text-secondary hover:bg-secondary-container/20 rounded-full font-label-sm text-label-sm transition-colors"
+            >
+              Engenharia informática
+            </button>
+            <button
+              class="px-6 py-2 border border-secondary text-secondary hover:bg-secondary-container/20 rounded-full font-label-sm text-label-sm transition-colors"
+            >
+              Empresarial
+            </button>
+             <button
+              class="px-6 py-2 border border-secondary text-secondary hover:bg-secondary-container/20 rounded-full font-label-sm text-label-sm transition-colors"
+            >
+              Engenharia de Construção Civil
+            </button>
+              <button
+              class="px-6 py-2 border border-secondary text-secondary hover:bg-secondary-container/20 rounded-full font-label-sm text-label-sm transition-colors"
+            >
+              Eletricidade
+            </button>
+           
+          </div>
+        </div>
+        <!-- Bento Grid Courses -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+          <!-- Large Featured Card -->
+          <div
+            class="md:col-span-8 group bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col md:flex-row transition-all duration-300 hover:shadow-lg"
+          >
+            <div
+              class="w-full md:w-1/2 h-64 md:h-auto relative overflow-hidden"
+            >
+              <img
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                data-alt="A professional engineering student working in a high-tech robotics laboratory filled with complex machinery and glowing blue screens. The lighting is crisp and bright, reflecting a light-mode aesthetic with clean white surfaces and blue technological accents. The student is focused, wearing safety equipment, emphasizing academic excellence and institutional reliability in a modern corporate setting."
+                src="https://i1.wp.com/www.colegiopraxis.com.br/wp-content/uploads/2021/04/inform.jpg?resize=1200%2C600&ssl=1"
+              />
+              <div class="absolute top-4 left-4">
+                <span
+                  class="px-3 py-1 bg-secondary-container/90 text-on-secondary-container font-label-sm text-label-sm rounded-sm"
+                  >Engenharia  Informática</span
+                >
+              </div>
+            </div>
+            <div
+              class="w-full md:w-1/2 p-stack-lg flex flex-col justify-between"
+            >
+              <div>
+                <h3
+                  class="font-headline-md text-headline-md text-primary mb-stack-sm"
+                >
+                  Técnico de Informática
+                </h3>
+                <p class="font-body-md text-on-surface-variant mb-stack-md">
+                  Lidere a transformação digital com competências avançadas em
+                  desenvolvimento de software, inteligência artificial e redes.
+                </p>
+                <div
+                  class="flex items-center gap-2 text-on-surface-variant mb-stack-lg"
+                >
+                  <span
+                    class="material-symbols-outlined text-[20px]"
+                    data-icon="schedule"
+                    >schedule</span
+                  >
+                  <span class="font-label-sm text-label-sm"
+                    >Duração: 4 Anos</span
+                  >
+                </div>
+              </div>
+              <a
+                class="inline-flex items-center justify-center border border-primary text-on-primary font-label-sm text-label-sm px-8 py-3 w-full md:w-auto hover:bg-primary-container hover:text-white transition-colors"
+                href="learnMore/learnMore.html"
+                >Saber Mais</a
+              >
+            </div>
+          </div>
+          <!-- Small Card 1 -->
+          <div
+            class="md:col-span-4 group bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col transition-all duration-300 hover:shadow-lg"
+          >
+            <div class="h-48 relative overflow-hidden">
+              <img
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                data-alt="A bright and airy corporate boardroom with floor-to-ceiling windows showing a modern city skyline. A group of diverse professionals are engaged in a collaborative strategy meeting around a sleek white table. The scene is bathed in natural daylight, creating a clean light-mode atmosphere that conveys success, management excellence, and professional rigor in a high-contrast corporate style."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBokR9N0GJU2oIt9hQ69Q5IHk7J5xr6jSlzt8mDGeN47KibSVC98TuZ8G8iWd0GpZ3wUq4DQNsIgSqeERHcEE81Kqd4OECc1a3-zum64IyL4rn3FFgZ_cBNBVezU5spIVsYRiIhDJgXY6hhSvFqSpBdiPEEMY6d8Z3NVp6nVKWlQ_lRV320Tu7LV9um4Vz9tedfTuCweS2vGTDSDZk6MNLoNYeSVPPwj9_6iIaC6LGJT0gNmB1NONy44qigsISBTjNhJL0Rz48IMOM"
+              />
+              <div class="absolute top-4 left-4">
+                <span
+                  class="px-3 py-1 bg-secondary-container/90 text-on-secondary-container font-label-sm text-label-sm rounded-sm"
+                  >Empresarial</span
+                >
+              </div>
+            </div>
+            <div class="p-stack-md flex-grow flex flex-col justify-between">
+              <div>
+                <h3
+                  class="font-headline-md text-headline-md text-primary mb-stack-sm"
+                >
+                  Gestão de Empresas
+                </h3>
+                <p class="font-body-md text-on-surface-variant mb-stack-md">
+                  Desenvolva uma visão estratégica para gerir organizações no
+                  mercado global contemporâneo.
+                </p>
+                <div
+                  class="flex items-center gap-2 text-on-surface-variant mb-stack-lg"
+                >
+                  <span
+                    class="material-symbols-outlined text-[20px]"
+                    data-icon="schedule"
+                    >schedule</span
+                  >
+                  <span class="font-label-sm text-label-sm"
+                    >Duração: 4 Anos</span
+                  >
+                </div>
+              </div>
+              <a
+                class="inline-flex items-center justify-center border border-primary text-primary font-label-sm text-label-sm px-6 py-2 hover:bg-primary hover:text-white transition-all"
+                href="learnMore/learnMoreGestaoEmpresarial.html"
+                >Saber Mais</a
+              >
+            </div>
+          </div>
+          <!-- Small Card 2 -->
+          <div
+            class="md:col-span-4 group bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col transition-all duration-300 hover:shadow-lg"
+          >
+            <div class="h-48 relative overflow-hidden">
+              <img
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                data-alt="A sterile, ultra-modern medical facility featuring advanced diagnostic equipment and minimalist decor. The environment is dominated by high-key lighting and a palette of soft whites and cool grays, evoking trust and professional excellence. Healthcare professionals in clean scrubs are meticulously reviewing digital charts, representing institutional reliability and academic rigor in the medical field."
+                src="https://www.contabilizei.com.br/contabilidade-online/wp-content/uploads/2020/11/contabilidade-empresas-time-computador-e1604604260415.jpg"
+              />
+              <div class="absolute top-4 left-4">
+                <span
+                  class="px-3 py-1 bg-secondary-container/90 text-on-secondary-container font-label-sm text-label-sm rounded-sm"
+                  >Empresarial</span
+                >
+              </div>
+            </div>
+            <div class="p-stack-md flex-grow flex flex-col justify-between">
+              <div>
+                <h3
+                  class="font-headline-md text-headline-md text-primary mb-stack-sm"
+                >
+                  Contabilidade e Gestão
+                </h3>
+                <p class="font-body-md text-on-surface-variant mb-stack-md">
+                  Formação de excelência focada no cuidado de finanças.
+                </p>
+                <div
+                  class="flex items-center gap-2 text-on-surface-variant mb-stack-lg"
+                >
+                  <span
+                    class="material-symbols-outlined text-[20px]"
+                    data-icon="schedule"
+                    >schedule</span
+                  >
+                  <span class="font-label-sm text-label-sm"
+                    >Duração: 4 Anos</span
+                  >
+                </div>
+              </div>
+              <a
+                class="inline-flex items-center justify-center border border-primary text-primary font-label-sm text-label-sm px-6 py-2 hover:bg-primary hover:text-white transition-all"
+                href="learnMore/learnMoreContabilidadeGestão.html"
+                >Saber Mais</a
+              >
+            </div>
+          </div>
+          <!-- Horizontal Card -->
+          <div
+            class="md:col-span-8 group bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col md:flex-row transition-all duration-300 hover:shadow-lg"
+          >
+            <div
+              class="w-full md:w-1/2 p-stack-lg flex flex-col justify-between order-2 md:order-1"
+            >
+              <div>
+                <span
+                  class="px-3 py-1 bg-secondary-container/90 text-on-secondary-container font-label-sm text-label-sm rounded-sm inline-block mb-4"
+                  >Engenharia de Construção Civil</span
+                >
+                <h3
+                  class="font-headline-md text-headline-md text-primary mb-stack-sm"
+                >
+                  Desenhador Projetista 
+                </h3>
+                <p class="font-body-md text-on-surface-variant mb-stack-md">
+                  Projete e construa o futuro com as mais recentes tecnologias e
+                  metodologias de construção sustentável.
+                </p>
+                <div
+                  class="flex items-center gap-2 text-on-surface-variant mb-stack-lg"
+                >
+                  <span
+                    class="material-symbols-outlined text-[20px]"
+                    data-icon="schedule"
+                    >schedule</span
+                  >
+                  <span class="font-label-sm text-label-sm"
+                    >Duração: 4 Anos</span
+                  >
+                </div>
+              </div>
+              <a
+                class="inline-flex items-center justify-center border border-primary bg-primary text-white font-label-sm text-label-sm px-8 py-3 w-full md:w-auto hover:bg-primary-container  transition-colors"
+                href="learnMore/learnMoreDesenhadorProjetista.html"
+                >Saber Mais</a
+              >
+            </div>
+            <div
+              class="w-full md:w-1/2 h-64 md:h-auto relative overflow-hidden order-1 md:order-2"
+            >
+              <img
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                data-alt="An expansive construction site of a modern skyscraper featuring architectural steel frames and glass panels under a clear blue sky. A team of engineers in white hardhats is examining digital blueprints on a large tablet. The scene is bright, with professional lighting that emphasizes the grand scale and technical precision, maintaining the institution's heritage of academic excellence."
+                src="https://www.inepi.pt/media/upload/training/25/images/dpcc-5.jpg"
+              />
+            </div>
+          </div>
+          <!-- Small Card 3 -->
+          <div
+            class="md:col-span-4 group bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col transition-all duration-300 hover:shadow-lg"
+          >
+            <div class="h-48 relative overflow-hidden">
+              <img
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                data-alt="A clean, minimalist workspace with a sleek laptop, financial reports, and a cup of coffee on a white desk. The lighting is soft and high-key, creating a professional and focused environment. The style is modern corporate, highlighting clarity and precision, consistent with a high-contrast academic setting focused on accounting and finance education."
+                src="https://triformistecnica.pt/wp-content/uploads/2025/05/discutindo-o-modelo-01.jpg"
+              />
+              <div class="absolute top-4 left-4">
+                <span
+                  class="px-3 py-1 bg-secondary-container/90 text-on-secondary-container font-label-sm text-label-sm rounded-sm"
+                  >Engenharia de Construção Civil</span
+                >
+              </div>
+            </div>
+            <div class="p-stack-md flex-grow flex flex-col justify-between">
+              <div>
+                <h3
+                  class="font-headline-md text-headline-md text-primary mb-stack-sm"
+                >
+                 Técnico de Obras
+                </h3>
+                <p class="font-body-md text-on-surface-variant mb-stack-md">
+                   Orienta a execução dos trabalhos, coordena as equipas de operários e fiscaliza cada etapa para evitar erros construtivos.
+                </p>
+                <div
+                  class="flex items-center gap-2 text-on-surface-variant mb-stack-lg"
+                >
+                  <span
+                    class="material-symbols-outlined text-[20px]"
+                    data-icon="schedule"
+                    >schedule</span
+                  >
+                  <span class="font-label-sm text-label-sm"
+                    >Duração: 4 Anos</span
+                  >
+                </div>
+              </div>
+              <a
+                class="inline-flex items-center justify-center border border-primary text-primary font-label-sm text-label-sm px-6 py-2 hover:bg-primary hover:text-white transition-all"
+                href="learnMore/learnMoreTecnicoObra.html"
+                >Saber Mais</a
+              >
+            </div>
+          </div>
+          <!-- Small Card 4 -->
+          <div
+            class="md:col-span-4 group bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col transition-all duration-300 hover:shadow-lg"
+          >
+            <div class="h-48 relative overflow-hidden">
+              <img
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                data-alt="A bright clinical laboratory where a researcher is using a high-powered microscope in a pristine white environment. The lighting is brilliant and even, highlighting the technical rigor and modern accessibility of the institution. The aesthetic is professional and corporate, using a palette of white and blue to signify trust and medical innovation."
+                src="https://www.ruizcosta.edu.pt/wp-content/uploads/2022/03/ruiz-costa-cursos-gestao-programacao-sistemas-informaticos-1.jpg"
+              />
+              <div class="absolute top-4 left-4">
+                <span
+                  class="px-3 py-1 bg-secondary-container/90 text-on-secondary-container font-label-sm text-label-sm rounded-sm"
+                  >Engenharia de Informática</span
+                >
+              </div>
+            </div>
+            <div class="p-stack-md flex-grow flex flex-col justify-between">
+              <div>
+                <h3
+                  class="font-headline-md text-headline-md text-primary mb-stack-sm"
+                >
+                 Gestão de Sisitemas Informáticos
+                </h3>
+                <p class="font-body-md text-on-surface-variant mb-stack-md">
+                  Torne-se um especialista em sistemas informáticos com
+                  tecnologia de ponta.
+                </p>
+                <div
+                  class="flex items-center gap-2 text-on-surface-variant mb-stack-lg"
+                >
+                  <span
+                    class="material-symbols-outlined text-[20px]"
+                    data-icon="schedule"
+                    >schedule</span
+                  >
+                  <span class="font-label-sm text-label-sm"
+                    >Duração: 4 Anos</span
+                  >
+                </div>
+              </div>
+              <a
+                class="inline-flex items-center justify-center border border-primary text-primary font-label-sm text-label-sm px-6 py-2 hover:bg-primary hover:text-white transition-all"
+                href="learnMore/learnMoreGestaoDeSistemasInformaticos.html"
+                >Saber Mais</a
+              >
+            </div>
+          </div>
+          <!-- Small Card 5 -->
+          <div
+            class="md:col-span-4 group bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col transition-all duration-300 hover:shadow-lg"
+          >
+            <div class="h-48 relative overflow-hidden">
+              <img
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                data-alt="A creative agency studio with mood boards, digital design screens, and vibrant brainstorming materials spread across a wooden table. The lighting is natural and inviting, maintaining a modern and dynamic energy. The scene represents a fusion of traditional foundation and innovative energy, perfect for marketing and communication studies in a light-mode layout."
+                src="https://www.edaco.org/assets/images/1740042587_13-05-2021-1.jpg"
+              />
+              <div class="absolute top-4 left-4">
+                <span
+                  class="px-3 py-1 bg-secondary-container/90 text-on-secondary-container font-label-sm text-label-sm rounded-sm"
+                  >Eletricidade</span
+                >
+              </div>
+            </div>
+            <div class="p-stack-md flex-grow flex flex-col justify-between">
+              <div>
+                <h3
+                  class="font-headline-md text-headline-md text-primary mb-stack-sm"
+                >
+                  Técnico de Eletricidade
+                </h3>
+                <p class="font-body-md text-on-surface-variant mb-stack-md">
+                  Analisa a relação entre as correntes elétricas e os campos magnéticos
+                </p>
+                <div
+                  class="flex items-center gap-2 text-on-surface-variant mb-stack-lg"
+                >
+                  <span
+                    class="material-symbols-outlined text-[20px]"
+                    data-icon="schedule"
+                    >schedule</span
+                  >
+                  <span class="font-label-sm text-label-sm"
+                    >Duração: 4 Anos</span
+                  >
+                </div>
+              </div>
+              <a
+                class="inline-flex items-center justify-center border border-primary text-primary font-label-sm text-label-sm px-6 py-2 hover:bg-primary hover:text-white transition-all"
+                href="learnMore/learnMoreTecnicoEletricidade.html"
+                >Saber Mais</a
+              >
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </main>
+    <!-- Footer -->
+    <footer
+      class="w-full py-stack-lg px-margin-page flex flex-col md:flex-row justify-between items-center border-t border-outline-variant bg-gray-600 text-white"
+    >
+      <div
+        class="flex flex-col items-center md:items-start mb-stack-md md:mb-0"
+      >
+        <div class="font-headline-md text-on-tertiary font-bold mb-2">IPN</div>
+        <p
+          class="font-body-md text-on-tertiary opacity-80 text-sm md:text-left text-center max-w-xs"
+        >
+          © 2024 Instituto Politécnico Ndoviewa. Excelência e Inovação.
+        </p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-6">
+        <a
+          class="font-label-sm text-label-sm text-on-tertiary opacity-80 hover:text-secondary-container transition-colors duration-200"
+          href="#"
+          >Privacidade</a
+        >
+        <a
+          class="font-label-sm text-label-sm text-on-tertiary opacity-80 hover:text-secondary-container transition-colors duration-200"
+          href="#"
+          >Termos e Condições</a
+        >
+        <a
+          class="font-label-sm text-label-sm text-on-tertiary opacity-80 hover:text-secondary-container transition-colors duration-200"
+          href="#"
+          >Mapa do Site</a
+        >
+        <a
+          class="font-label-sm text-label-sm text-on-tertiary opacity-80 hover:text-secondary-container transition-colors duration-200"
+          href="#"
+          >Acessibilidade</a
+        >
+      </div>
+    </footer>
+    <script>
+  const menuToggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("menu");
+
+  menuToggle.addEventListener("click", () => {
+    menu.classList.toggle("hidden");
+  });
+</script>
+  </body>
+</html>
