@@ -445,7 +445,7 @@ if (!move_uploaded_file($imagem2['tmp_name'], $pasta . $nome2)) {
       <div id="notificacao" class="hidden fixed top-5 right-5 p-4 rounded-lg text-white shadow-lg z-50"></div>
   
         <div class="h-6 w-px bg-outline-variant"></div>
-        <a href="../../sobre.html" class="font-label-md text-label-md text-primary  border-b hover:border-primary  font-bold"
+        <a href="../../sobre.php" class="font-label-md text-label-md text-primary  border-b hover:border-primary  font-bold"
           >Ir para a página Sobre Nós</a
         >
       </div>

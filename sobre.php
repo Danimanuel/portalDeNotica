@@ -128,7 +128,7 @@ class="font-display-lg font-bold text-display-lg text-white text-on-primary mb-s
 >
 <?= htmlspecialchars($pagina['titulo_pagina']) ?>
 </h1>
-            <p class="font-body-lg font-medium text-white text-body-lg text-on-primary/90">
+            <p class="font-body-lg  text-white text-body-lg text-on-primary/90">
 <?= nl2br(htmlspecialchars($pagina['conteudo'])) ?>
 </p>
           </div>

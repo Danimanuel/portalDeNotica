@@ -443,7 +443,7 @@ $totalNoticiasApagadas = countTable(
           >
             Nova Publicação
           </a>
-             <a href="../../index.php"
+             <a href="../index.php"
             class="bg-green-800 text-on-primary px-lg py-xs rounded-lg font-body-md hover:opacity-90 active:scale-95 transition-all"
           >
            Ir para as Notícias
