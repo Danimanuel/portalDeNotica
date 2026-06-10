@@ -1,3 +1,54 @@
+<!---Página de edição do conteúdo da página Fale Conosco-->
+<?php
+
+session_start();
+
+// Conexão com a base de dados
+try {
+    $conn = new PDO(
+        "mysql:host=localhost;dbname=portal_noticias;charset=utf8",
+        "root",
+        ""
+    );
+
+    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+} catch (PDOException $e) {
+    die("Erro de conexão: " . $e->getMessage());
+}
+
+// Processar formulário
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    $telefone = trim($_POST["telefone"] ?? '');
+    $email = trim($_POST["email"] ?? '');
+
+    try {
+
+        $sql = "UPDATE paginas 
+                SET telefone = :telefone, email = :email 
+                WHERE id = 2";
+
+        $stmt = $conn->prepare($sql);
+
+        $stmt->execute([
+            ':telefone' => $telefone,
+            ':email' => $email
+        ]);
+
+        echo "<script>alert('Dados atualizados com sucesso!');</script>";
+
+    } catch (PDOException $e) {
+        echo "<script>alert('Erro: " . addslashes($e->getMessage()) . "');</script>";
+    }
+}
+
+// Buscar dados atuais
+$stmt = $conn->query("SELECT telefone, email FROM paginas WHERE id = 2");
+$dados = $stmt->fetch(PDO::FETCH_ASSOC);
+
+
+?>
 <!doctype html>
 <html lang="pt-BR">
   <head>
@@ -329,8 +380,8 @@
     
   
         <div class="h-6 w-px bg-outline-variant"></div>
-        <a href="../../sobre.html" class="font-label-md text-label-md text-primary  border-b hover:border-primary  font-bold"
-          >Ir para a página Sobre Nós</a
+        <a href="../../contactos.html" class="font-label-md text-label-md text-primary  border-b hover:border-primary  font-bold"
+          >Ir para a página Contactos</a
         >
       </div>
     </header>
@@ -341,7 +392,7 @@
         <div class="flex justify-between items-end mb-stack-lg">
           <div>
             <h2 class="font-headline-xl text-headline-xl text-on-surface mb-1">
-              Sobre a Instituição
+              Fale Conosco
             </h2>
             <nav class="flex items-center gap-2 font-label-sm text-label-sm">
               <span class="text-on-surface-variant">Páginas</span>
@@ -352,23 +403,7 @@
               >
             </nav>
           </div>
-          <div class="flex gap-stack-sm">
-            <button 
-              class="px-6 py-2 border border-outline text-slate-900 font-label-md hover:text-white text-label-md rounded-lg hover:bg-green-800 transition-colors"
-            >
-              Descartar Alterações
-            </button>
-            <button
-              class="px-6 py-2 bg-green-600 text-white font-label-md text-label-md rounded-lg hover:brightness-110 shadow-sm flex items-center gap-2 transition-transform active:scale-95"
-            >
-              <span
-                class="material-symbols-outlined text-[18px]"
-                data-icon="publish"
-                >publish</span
-              >
-              Atualizar e Publicar
-            </button>
-          </div>
+          
         </div>
         <!-- Bento Layout Content -->
         <div class="grid grid-cols-12 gap-gutter">
@@ -389,89 +424,52 @@
                   Conteúdo da Página
                 </h3>
               </div>
-              <form class="space-y-stack-lg">
+              <form class="space-y-stack-lg" method="POST">
                 <div>
                   <label
                     class="block font-label-md text-label-md text-on-surface-variant mb-2 uppercase tracking-wide"
-                    >Título Página</label
+                    >Número Telefônico</label
                   >
                   <input
                     class="w-full border border-outline-variant p-stack-md rounded-lg focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all font-body-md text-body-md"
-                    placeholder="Ex: Nossa História"
-                    type="text"
-                    value="Sobre a Instituição"
+                    placeholder="Ex: (+244) 9XX XXX XXX"
+                    type="number"
+                    maxlength="9"
+                    id="telefone"
+                    
                   />
                 </div>
                 <div>
                   <label
                     class="block font-label-md text-label-md text-on-surface-variant mb-2 uppercase tracking-wide"
-                    >Descrição da Página</label
+                    >Endereço de Email</label
                   >
-                  <!-- Mock Rich Text Editor Container -->
-                  <div
-                    class="border border-outline-variant rounded-lg overflow-hidden focus-within:border-primary transition-all"
-                  >
-                    <div
-                      class="bg-surface-container-low p-2 border-b border-outline-variant flex gap-2"
-                    >
-                      <button
-                        class="p-1 hover:bg-white rounded transition-colors text-on-surface"
-                        type="button"
-                      >
-                        <span
-                          class="material-symbols-outlined text-[20px]"
-                          data-icon="format_bold"
-                          >format_bold</span
-                        >
-                      </button>
-                      <button
-                        class="p-1 hover:bg-white rounded transition-colors text-on-surface"
-                        type="button"
-                      >
-                        <span
-                          class="material-symbols-outlined text-[20px]"
-                          data-icon="format_italic"
-                          >format_italic</span
-                        >
-                      </button>
-                      <button
-                        class="p-1 hover:bg-white rounded transition-colors text-on-surface"
-                        type="button"
-                      >
-                        <span
-                          class="material-symbols-outlined text-[20px]"
-                          data-icon="format_list_bulleted"
-                          >format_list_bulleted</span
-                        >
-                      </button>
-                      <button
-                        class="p-1 hover:bg-white rounded transition-colors text-on-surface"
-                        type="button"
-                      >
-                        <span
-                          class="material-symbols-outlined text-[20px]"
-                          data-icon="link"
-                          >link</span
-                        >
-                      </button>
-                      <button
-                        class="p-1 hover:bg-white rounded transition-colors ml-auto text-on-surface"
-                        type="button"
-                      >
-                        <span
-                          class="material-symbols-outlined text-[20px]"
-                          data-icon="code"
-                          >code</span
-                        >
-                      </button>
-                    </div>
-                    <textarea
-                      class="w-full p-stack-md border-none focus:ring-0 font-body-md text-body-md leading-relaxed bg-surface-container-lowest"
-                      placeholder="Página sobre a nossa missão, valores e história..."
-                      rows="12"
-                    ></textarea
-                    >
-                  </div>
+                  <input
+                    class="w-full border border-outline-variant p-stack-md rounded-lg focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all font-body-md text-body-md"
+                    placeholder="Ex: contato@instituicao.com"
+                    type="email"
+                    id="email"
+                  />
+                </div>
+                <div class="flex gap-stack-sm">
+            <button 
+              class="px-6 py-2 border border-outline text-slate-900 font-label-md hover:text-white text-label-md rounded-lg hover:bg-green-800 transition-colors" type="reset"
+            >
+              Descartar Alterações
+            </button>
+            <button
+              class="px-6 py-2 bg-green-600 text-white font-label-md text-label-md rounded-lg hover:brightness-110 shadow-sm flex items-center gap-2 transition-transform active:scale-95" type="submit"
+            >
+              <span
+                class="material-symbols-outlined text-[18px]"
+                data-icon="publish"
+                >publish</span
+              >
+              Atualizar
+            </button>
+          </div>
+                <!-- Mock Rich Text Editor Container -->
+              
                   <p
                     class="mt-2 text-label-sm font-label-sm text-slate-500"
                   >
@@ -489,32 +487,7 @@
             <!-- Status Card -->
             
             <!-- Featured Image Card -->
-            <div
-              class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg"
-            >
-              <h4
-                class="font-label-md text-label-md text-slate-500 mb-stack-md uppercase"
-              >
-                Imagem dos Resposáveis da Instituição
-              </h4>
-              <div
-                class="relative w-full h-48 border border-outline-variant rounded-lg overflow-hidden flex items-center justify-center "
-              >
-                <form id="ImagensFiles" method="post" enctype="multipart/form-data">
-                  <input
-                    type="file"
-                    accept="image/*"
-                    class="absolute inset-1 w-full h-full opacity-1 cursor-pointer"
-                  /> <br>
-                <input
-                  type="file"
-                  accept="image/*"
-                  class="absolute inset-1 w-full h-full opacity-1 cursor-pointer" placeholder="Clique para selecionar uma imagem">
-                </form>
-                
-                
-               
-              </div>
+            
             </div>
             <!-- Quick Info / Help -->
             
@@ -559,32 +532,7 @@
         </div>
       </div>
     </footer>
-       <script>
-let abertoAtual = null;
-
-function toggleSubmenu(id) {
-  const submenu = document.getElementById(id);
-
-  // se clicar no mesmo que já está aberto → fecha
-  if (abertoAtual === id) {
-    submenu.style.maxHeight = "0px";
-    abertoAtual = null;
-    return;
-  }
-
-  // fecha o anterior
-  if (abertoAtual) {
-    const antigo = document.getElementById(abertoAtual);
-    if (antigo) {
-      antigo.style.maxHeight = "0px";
-    }
-  }
-
-  // abre o novo
-  submenu.style.maxHeight = submenu.scrollHeight + "px";
-  abertoAtual = id;
-}
-</script>
+       <script src="../js/faleConosco.js"></script>
      
   </body>
 </html>

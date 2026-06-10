@@ -445,8 +445,8 @@ if (!move_uploaded_file($imagem2['tmp_name'], $pasta . $nome2)) {
       <div id="notificacao" class="hidden fixed top-5 right-5 p-4 rounded-lg text-white shadow-lg z-50"></div>
   
         <div class="h-6 w-px bg-outline-variant"></div>
-        <a href="../../sobre.php" class="font-label-md text-label-md text-primary  border-b hover:border-primary  font-bold"
-          >Ir para a página Sobre Nós</a
+        <a href="../../contacto.php" class="font-label-md text-label-md text-primary  border-b hover:border-primary  font-bold"
+          >Ir para a página Contato</a
         >
       </div>
     </header>
@@ -457,7 +457,7 @@ if (!move_uploaded_file($imagem2['tmp_name'], $pasta . $nome2)) {
         <div class="flex justify-between items-end mb-stack-lg">
           <div>
             <h2 class="font-headline-xl text-headline-xl text-on-surface mb-1">
-              Sobre a Instituição
+              Contato
             </h2>
             <nav class="flex items-center gap-2 font-label-sm text-label-sm">
               <span class="text-on-surface-variant">Páginas</span>
@@ -659,6 +659,33 @@ if (!move_uploaded_file($imagem2['tmp_name'], $pasta . $nome2)) {
     </footer>
 <!-- Script para lidar com o envio do formulário -->
 
+         <script>
+let abertoAtual = null;
+
+function toggleSubmenu(id) {
+  const submenu = document.getElementById(id);
+
+  // se clicar no mesmo que já está aberto → fecha
+  if (abertoAtual === id) {
+    submenu.style.maxHeight = "0px";
+    abertoAtual = null;
+    return;
+  }
+
+  // fecha o anterior
+  if (abertoAtual) {
+    const antigo = document.getElementById(abertoAtual);
+    if (antigo) {
+      antigo.style.maxHeight = "0px";
+    }
+  }
+
+  // abre o novo
+  submenu.style.maxHeight = submenu.scrollHeight + "px";
+  abertoAtual = id;
+}
+
+</script>
 <!-- Função para mostrar notificações -->
 <script src="../js/notificacaopage.js" ></script>
      

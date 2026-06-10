@@ -63,7 +63,7 @@ $imagens = $stmt2->fetch(PDO::FETCH_ASSOC);
       class="  top-0 w-full  bg-surface/95  px-margin-page py-4 flex  items-center border-b border-outline-variant z-10 fixed"
     >
       <div
-        class=" mx-auto w-full flex  gap-8 items-center"
+        class=" mx-auto w-full flex   gap-8 items-center"
       >
         <a
           class="font-headline-md text-primary font-bold tracking-tight"
@@ -73,7 +73,7 @@ $imagens = $stmt2->fetch(PDO::FETCH_ASSOC);
             <button id="menu-toggle" class="md:hidden text-on-surface-variant text-2xl">
   ☰
 </button>
-        <nav id="menu" class="hidden md:flex items-center space-x-8">
+        <nav id="menu" class="hidden md:flex items-center space-x-4">
           <a
             class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200 font-label-sm text-label-sm"
             href="curso.html"

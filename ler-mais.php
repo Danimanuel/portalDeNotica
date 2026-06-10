@@ -82,11 +82,19 @@ $comentarios = $stmt->fetchAll(PDO::FETCH_ASSOC);
         Publicado em: <?= date("d M Y H:i", strtotime($noticia['data_publicacao'])) ?>
     </p>
 
-    <!-- IMAGEM -->
-    <?php if (!empty($noticia['media'])): ?>
-        <img src="paineladmin/publicacoes/uploads/<?= $noticia['media'] ?>"
-             class="w-full h-[400px] object-cover rounded-xl mb-8">
-    <?php endif; ?>
+    <!-- IMAGEM e VIDEO -->
+    <?php if ($noticia['media_type'] == 'video'): ?>
+
+    <video controls class="w-full h-[400px] rounded-xl mb-8">
+        <source src="paineladmin/publicacoes/uploads/<?= $noticia['media'] ?>">
+    </video>
+
+<?php else: ?>
+
+    <img src="paineladmin/publicacoes/uploads/<?= $noticia['media'] ?>"
+         class="w-full h-[400px] object-cover rounded-xl mb-8">
+
+<?php endif; ?>
 
     <!-- CONTEÚDO -->
     <article class="prose max-w-none text-gray-800 leading-relaxed">

@@ -221,13 +221,13 @@ $noticias = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     <ul id="submenuSubcategorias" class="max-h-0 overflow-hidden pl-10 transition-all duration-300">
       <li>
-        <a href="#" class="block py-2 hover:text-green-500">
+        <a href="../subcategorias/ad-subcategorias.php" class="block py-2 hover:text-green-500">
           Nova Subcategoria
         </a>
       </li>
 
       <li>
-        <a href="#" class="block py-2 hover:text-green-500">
+        <a href="../subcategorias/gerenciar-subcategorias.php" class="block py-2 hover:text-green-500">
           Gerenciar Subcategorias
         </a>
       </li>
@@ -302,7 +302,7 @@ $noticias = $stmt->fetchAll(PDO::FETCH_ASSOC);
 </ul>
 </nav>
 <div class="p-4 mt-auto">
-<a class="text-secondary dark:text-outline p-4 flex items-center gap-3 hover:bg-on-surface-variant hover:text-on-primary transition-colors duration-150" href="#">
+<a href="../php/controllers/logoutControllers.php" class="text-secondary dark:text-outline p-4 flex items-center gap-3 hover:bg-on-surface-variant hover:text-red-500 transition-colors duration-150" href="#">
 <span class="material-symbols-outlined" data-icon="logout">logout</span>
 <span class="font-body-md">Sair</span>
 </a>

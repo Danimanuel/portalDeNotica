@@ -1,13 +1,16 @@
-
 <?php
+
 include 'paineladmin/php/conection.php';
 
-// NOTÍCIA EM DESTAQUE (a mais recente)
+/* =====================================
+   NOTÍCIA EM DESTAQUE
+===================================== */
+
 $sqlDestaque = "
 SELECT n.*, c.nome_categoria
 FROM noticias n
-LEFT JOIN categorias c ON n.categoria_id = c.id
-WHERE n.ativo = 1 
+LEFT JOIN categorias c ON c.id = n.categoria_id
+WHERE n.ativo = 1
 AND n.deleted_at IS NULL
 ORDER BY n.data_publicacao DESC
 LIMIT 1
@@ -17,45 +20,98 @@ $stmtDestaque = $conn->prepare($sqlDestaque);
 $stmtDestaque->execute();
 
 $destaque = $stmtDestaque->fetch(PDO::FETCH_ASSOC);
-?>
-<?php
+
+/* =====================================
+   FILTROS
+===================================== */
+
+$busca = trim($_GET['busca'] ?? '');
+$categoria = (int)($_GET['categoria'] ?? 0);
+
+/* =====================================
+   LISTA DE NOTÍCIAS
+===================================== */
+
 $sqlNoticias = "
 SELECT n.*, c.nome_categoria
 FROM noticias n
-LEFT JOIN categorias c ON n.categoria_id = c.id
-WHERE n.ativo = 1 
+LEFT JOIN categorias c ON c.id = n.categoria_id
+WHERE n.ativo = 1
 AND n.deleted_at IS NULL
-AND n.id != ?
+";
+
+$params = [];
+
+/* Remove a notícia destaque */
+if($destaque){
+    $sqlNoticias .= " AND n.id != ? ";
+    $params[] = $destaque['id'];
+}
+
+/* Busca por título */
+
+if(!empty($busca)){
+    $sqlNoticias .= " AND n.titulo LIKE ? ";
+    $params[] = "%{$busca}%";
+}
+
+/* Filtro por categoria */
+
+if($categoria > 0){
+    $sqlNoticias .= " AND c.id = ? ";
+    $params[] = $categoria;
+}
+
+$sqlNoticias .= "
 ORDER BY n.data_publicacao DESC
 ";
 
 $stmtNoticias = $conn->prepare($sqlNoticias);
-$stmtNoticias->execute([$destaque['id']]);
+$stmtNoticias->execute($params);
 
 $noticias = $stmtNoticias->fetchAll(PDO::FETCH_ASSOC);
 
+/* =====================================
+   CATEGORIAS
+===================================== */
 
-/***Buscar  */
-/*** BUSCA ***/
-$busca = $_GET['busca'] ?? '';
-
-if(!empty($busca)){
-
-    $sql = "
-    SELECT n.*, c.nome_categoria
-    FROM noticias n
-    LEFT JOIN categorias c ON n.categoria_id = c.id
-    WHERE n.ativo = 1
+$sqlCategorias = "
+SELECT
+    c.id,
+    c.nome_categoria,
+    COUNT(n.id) AS total
+FROM categorias c
+LEFT JOIN noticias n
+    ON n.categoria_id = c.id
+    AND n.ativo = 1
     AND n.deleted_at IS NULL
-    AND n.titulo LIKE ?
-    ORDER BY n.id DESC
+GROUP BY c.id, c.nome_categoria
+ORDER BY c.nome_categoria ASC
+";
+
+$stmtCategorias = $conn->prepare($sqlCategorias);
+$stmtCategorias->execute();
+
+$categorias = $stmtCategorias->fetchAll(PDO::FETCH_ASSOC);
+
+/* =====================================
+   NOME DA CATEGORIA SELECIONADA
+===================================== */
+
+$categoriaAtual = null;
+
+if($categoria > 0){
+
+    $sqlCatAtual = "
+    SELECT nome_categoria
+    FROM categorias
+    WHERE id = ?
     ";
 
-    $stmt = $conn->prepare($sql);
-    $stmt->execute(["%$busca%"]);
+    $stmtCatAtual = $conn->prepare($sqlCatAtual);
+    $stmtCatAtual->execute([$categoria]);
 
-    $noticias = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
+    $categoriaAtual = $stmtCatAtual->fetch(PDO::FETCH_ASSOC);
 }
 ?>
 <!DOCTYPE html>
@@ -177,13 +233,15 @@ if(!empty($busca)){
 <a class="text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed pb-1 font-bold font-label-sm text-label-sm" href="index.php">Notícias</a>
 <a class="text-on-surface-variant dark:text-on-tertiary-container font-medium hover:text-primary transition-colors duration-200 font-label-sm text-label-sm" href="contactos.html">Contacto</a>
 
+  
+</button>
+ 
+
 </nav>
 
 </div>
 <div class="flex items-center gap-4">
-<section class="  items-center gap-4">
-    <a href="paineladmin/index.php" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-900 transition-colors">Painel Admin</a>
-</section>
+<a href="paineladmin/dashboard.php" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors">Admin</a>
 </header>
 <main class="pt-24 pb-stack-xl max-w-container-max mx-auto px-margin-page">
 <!-- Hero Section -->
@@ -196,7 +254,7 @@ if(!empty($busca)){
 
         <img 
             src="paineladmin/publicacoes/uploads/<?= $destaque['media'] ?>"
-            class="w-full h-full object-cover"
+            class="w-full h-full object-cover" loading="lazy"
         >
 
     <?php elseif($destaque['media_type'] == 'video'): ?>
@@ -332,7 +390,6 @@ class="absolute right-4 top-3 text-primary">
 
 <span class="material-symbols-outlined">search</span>
 </form>
-<span class="material-symbols-outlined absolute right-4 top-3.5 text-primary" data-icon="search">search</span>
 </div>
 </div>
 <!-- Categories -->
@@ -340,39 +397,23 @@ class="absolute right-4 top-3 text-primary">
 <h3 class="font-headline-md text-[18px] text-primary mb-4">Categorias</h3>
 <ul class="space-y-2">
 <li>
-<a class="flex items-center justify-between p-2 hover:bg-surface-container rounded transition-colors group" href="#">
-<div class="flex items-center gap-3">
-<span class="material-symbols-outlined text-secondary" data-icon="school">school</span>
-<span class="font-medium">Acadêmico</span>
-</div>
-<span class="bg-surface-container-high px-2 py-0.5 rounded text-xs font-bold text-on-surface-variant">24</span>
+
+<?php foreach($categorias as $cat): ?>
+
+<a href="?categoria=<?= $cat['id'] ?>"
+   class="flex items-center justify-between p-2 text-blue-950 font-bold hover:bg-surface-container rounded">
+
+    <span>
+        <?= htmlspecialchars($cat['nome_categoria']) ?>
+    </span>
+
+    <span>
+        <?= $cat['total'] ?>
+    </span>
+
 </a>
-</li>
-<li>
-<a class="flex items-center justify-between p-2 hover:bg-surface-container rounded transition-colors group" href="#">
-<div class="flex items-center gap-3">
-<span class="material-symbols-outlined text-secondary" data-icon="rocket_launch">rocket_launch</span>
-<span class="font-medium">Tecnologia</span>
-</div>
-<span class="bg-surface-container-high px-2 py-0.5 rounded text-xs font-bold text-on-surface-variant">12</span>
-</a>
-</li>
-<li>
-<a class="flex items-center justify-between p-2 hover:bg-surface-container rounded transition-colors group" href="#">
-<div class="flex items-center gap-3">
-<span class="material-symbols-outlined text-secondary" data-icon="business">business</span>
-<span class="font-medium">Institucional</span>
-</div>
-<span class="bg-surface-container-high px-2 py-0.5 rounded text-xs font-bold text-on-surface-variant">08</span>
-</a>
-</li>
-<li>
-<a class="flex items-center justify-between p-2 hover:bg-surface-container rounded transition-colors group" href="#">
-<div class="flex items-center gap-3">
-<span class="material-symbols-outlined text-secondary" data-icon="event">event</span>
-<span class="font-medium">Eventos</span>
-</div>
-<span class="bg-surface-container-high px-2 py-0.5 rounded text-xs font-bold text-on-surface-variant">15</span>
+
+<?php endforeach; ?>
 </a>
 </li>
 </ul>

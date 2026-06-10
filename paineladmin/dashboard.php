@@ -214,6 +214,31 @@ $totalNoticiasApagadas = countTable(
         </a>
         <ul class="w-64 text-white">
 
+
+        <li class="list-none">
+          <button
+            onclick="toggleSubmenu('submenuUsuarios')"
+            class="flex items-center gap-md py-md px-lg text-white hover:bg-slate-300/25 transition-colors duration-200"
+          >
+            <span class="material-symbols-outlined">people</span>
+            <span class="font-body-md">Usuários</span>
+          </button>
+
+          <ul
+            id="submenuUsuarios"
+            class="max-h-0 overflow-hidden pl-20 transition-all duration-300"   >
+            <li>
+              <a href="gestorDeUtilizadores/gerenciar-administrador.php" class="block py-2 hover:text-green-600 transition">
+                Gerenciar Usuários
+              </a>
+              </li>
+              <li>
+              <a href="gestorDeUtilizadores/ad-administrador.php" class="block py-2 hover:text-green-600 transition">
+                Adicionar Usuário
+              </a>
+            </li>
+          </ul>
+        </li>
   <li class="list-none">
 
   <!-- Botão principal -->
@@ -471,7 +496,7 @@ $totalNoticiasApagadas = countTable(
           class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg mb-xl"
         >
           <!-- Active Categories -->
-         <a href="categorias/categorias.php"> <div
+         <a href="categorias/gerenciar-categorias.php"> <div
             class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm hover:shadow-lg transition-shadow"
           >
             <div class="flex justify-between items-start mb-md">
@@ -523,7 +548,7 @@ $totalSubcategorias = countTable($conn, "SELECT COUNT(*) AS total FROM subcatego
 </p>
           </div></a>
           <!-- Published News -->
-          <a href="publicacoes/publications.php"> <div
+          <a href="publicacoes/gerenciar-publicacoes.php"> <div
             class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm hover:shadow-lg transition-shadow"
           >
             <div class="flex justify-between items-start mb-md">
