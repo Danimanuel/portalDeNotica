@@ -2,7 +2,7 @@
 session_start();
  include '../php/conection.php';
 
-if(strlen($_SESSION['login'])==0){
+if(strlen($_SESSION['administrador_id'])==0){
     header('location:index.php');
     exit();
 }
@@ -159,38 +159,179 @@ if(isset($_GET['action']) && $_GET['action']=='parmdel' && isset($_GET['rid'])){
 <h1 class="font-title-sm text-title-sm font-bold text-on-primary">IPN Portal</h1>
 <p class="text-[12px] text-outline-variant uppercase tracking-widest mt-1">Administração</p>
 </div>
-<nav class="flex-1 overflow-y-auto mt-4">
-<div class="px-3 mb-2">
-<p class="text-[10px] font-bold text-outline-variant uppercase px-4 mb-2">Menu</p>
-<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:bg-on-secondary-fixed-variant hover:text-on-primary transition-colors duration-200 group" href="#">
-<span class="material-symbols-outlined text-[20px]">dashboard</span>
-<span class="font-body-md text-body-md">Painel Principal</span>
-</a>
-<a class="relative flex items-center gap-3 px-4 py-3 border-l-4 border-primary bg-on-secondary-fixed-variant text-on-primary group" href="#">
-<span class="material-symbols-outlined text-[20px]">group</span>
-<span class="font-body-md text-body-md">Usuários</span>
-</a>
-<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:bg-on-secondary-fixed-variant hover:text-on-primary transition-colors duration-200 group" href="#">
-<span class="material-symbols-outlined text-[20px]">category</span>
-<span class="font-body-md text-body-md">Categorias</span>
-</a>
-<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:bg-on-secondary-fixed-variant hover:text-on-primary transition-colors duration-200 group" href="#">
-<span class="material-symbols-outlined text-[20px]">account_tree</span>
-<span class="font-body-md text-body-md">Subcategorias</span>
-</a>
-<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:bg-on-secondary-fixed-variant hover:text-on-primary transition-colors duration-200 group" href="#">
-<span class="material-symbols-outlined text-[20px]">article</span>
-<span class="font-body-md text-body-md">Publicações</span>
-</a>
-<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:bg-on-secondary-fixed-variant hover:text-on-primary transition-colors duration-200 group" href="#">
-<span class="material-symbols-outlined text-[20px]">description</span>
-<span class="font-body-md text-body-md">Páginas</span>
-</a>
-<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:bg-on-secondary-fixed-variant hover:text-on-primary transition-colors duration-200 group" href="#">
-<span class="material-symbols-outlined text-[20px]">forum</span>
-<span class="font-body-md text-body-md">Comentários</span>
-</a>
-</div>
+<nav class="flex-1 flex flex-col">
+
+  <!-- Dashboard -->
+  <a
+    class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:text-on-primary hover:bg-primary-container/50 transition-colors font-label-md text-label-md"
+    href="#"
+  >
+    <span class="material-symbols-outlined">dashboard</span>
+    Painel Principal
+  </a>
+
+  <!-- Usuários -->
+  <li class="list-none">
+    <button
+      onclick="toggleSubmenu('submenuUsuarios')"
+      class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:text-on-primary hover:bg-primary-container/50 transition-colors font-label-md text-label-md"
+    >
+      <span class="material-symbols-outlined">group</span>
+      Usuários
+    </button>
+
+    <ul
+      id="submenuUsuarios"
+      class="max-h-0 overflow-hidden pl-20 transition-all duration-300"
+    >
+      <li>
+        <a href="gerenciar-administrador.php" class="block py-2 hover:text-green-600 transition">
+          Gerenciar Usuários
+        </a>
+      </li>
+      <li>
+        <a href="ad-administrador.php" class="block py-2 hover:text-green-600 transition">
+          Adicionar Usuário
+        </a>
+      </li>
+    </ul>
+  </li>
+
+  <!-- Categorias -->
+  <li class="list-none">
+    <button
+      onclick="toggleSubmenu('submenuCategorias')"
+      class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:text-on-primary hover:bg-primary-container/50 transition-colors font-label-md text-label-md"
+    >
+      <span class="material-symbols-outlined">category</span>
+      Categorias
+    </button>
+
+    <ul
+      id="submenuCategorias"
+      class="max-h-0 overflow-hidden pl-20 transition-all duration-300"
+    >
+      <li>
+        <a href="../categorias/gerenciar-categorias.php" class="block py-2 hover:text-green-600 transition">
+          Gerenciar Categorias
+        </a>
+      </li>
+      <li>
+        <a href="../categorias/ad-categorias.php" class="block py-2 hover:text-green-600 transition">
+          Adicionar Categoria
+        </a>
+      </li>
+    </ul>
+  </li>
+
+  <!-- Subcategorias -->
+  <li class="list-none">
+    <button
+      onclick="toggleSubmenu('submenuSubcategorias')"
+      class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:text-on-primary hover:bg-primary-container/50 transition-colors font-label-md text-label-md"
+    >
+      <span class="material-symbols-outlined">account_tree</span>
+      Subcategorias
+    </button>
+
+    <ul
+      id="submenuSubcategorias"
+      class="max-h-0 overflow-hidden pl-20 transition-all duration-300"
+    >
+      <li>
+        <a href="../subcategorias/gerenciar-subcategorias.php" class="block py-2 hover:text-green-600 transition">
+          Gerenciar Subcategorias
+        </a>
+      </li>
+      <li>
+        <a href="../subcategorias/ad-subcategorias.php" class="block py-2 hover:text-green-600 transition">
+          Adicionar Subcategoria
+        </a>
+      </li>
+    </ul>
+  </li>
+
+  <!-- Publicações -->
+  <li class="list-none">
+    <button
+      onclick="toggleSubmenu('submenuPublicacoes')"
+      class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:text-on-primary hover:bg-primary-container/50 transition-colors font-label-md text-label-md"
+    >
+      <span class="material-symbols-outlined">article</span>
+      Publicações
+    </button>
+
+    <ul
+      id="submenuPublicacoes"
+      class="max-h-0 overflow-hidden pl-20 transition-all duration-300"
+    >
+      <li>
+        <a href="../publicacoes/gerenciar-publicacoes.php" class="block py-2 hover:text-green-600 transition">
+          Gerenciar Publicações
+        </a>
+      </li>
+      <li>
+        <a href="../publicacoes/publications.php" class="block py-2 hover:text-green-600 transition">
+          Adicionar Publicação
+        </a>
+      </li>
+      <li>
+        <a href="../publicacoes/lixeira.php" class="block py-2 hover:text-green-600 transition">
+          Lixeira
+        </a>
+      </li>
+    </ul>
+  </li>
+
+  <!-- Páginas -->
+  <li class="list-none">
+    <button
+      onclick="toggleSubmenu('submenuPaginas')"
+      class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:text-on-primary hover:bg-primary-container/50 transition-colors font-label-md text-label-md"
+    >
+      <span class="material-symbols-outlined">description</span>
+      Páginas
+    </button>
+
+    <ul
+      id="submenuPaginas"
+      class="max-h-0 overflow-hidden pl-20 transition-all duration-300"
+    >
+      <li>
+        <a href="../paginas/gerenciar-paginas.php" class="block py-2 hover:text-green-600 transition">
+          Contato
+        </a>
+      </li>
+      <li>
+        <a href="../paginas/ad-paginas.php" class="block py-2 hover:text-green-600 transition">
+          Sobre Nós
+        </a>
+      </li>
+    </ul>
+  </li>
+
+  <!-- Comentários -->
+  <li class="list-none">
+    <button
+      onclick="toggleSubmenu('submenuComentarios')"
+      class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:text-on-primary hover:bg-primary-container/50 transition-colors font-label-md text-label-md"
+    >
+      <span class="material-symbols-outlined">comment</span>
+      Comentários
+    </button>
+
+    <ul
+      id="submenuComentarios"
+      class="max-h-0 overflow-hidden pl-20 transition-all duration-300"
+    >
+      <li>
+        <a href="../comentarios/gerenciar-comentarios.php" class="block py-2 hover:text-green-600 transition">
+          Gerenciar Comentários
+        </a>
+      </li>
+    </ul>
+  </li>
+
 </nav>
 <div class="p-4 mt-auto">
 
@@ -425,6 +566,7 @@ if(isset($_GET['action']) && $_GET['action']=='parmdel' && isset($_GET['rid'])){
             }, 300);
         });
     </script>
+        <script src="../js/menu.js"></script>
 
 
 </body>

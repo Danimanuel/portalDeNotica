@@ -1,3 +1,95 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['administrador_id'])) {
+    header("Location: index.php");
+    exit();
+}
+
+include '../php/conection.php';
+
+$msg = "";
+$error = "";
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+
+    $nome_utilizador = trim($_POST['username'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $senha = trim($_POST['senha'] ?? '');
+
+    // Verificar se todos os campos foram preenchidos
+    if (empty($nome_utilizador) || empty($email) || empty($senha)) {
+
+        $error = "Todos os campos são obrigatórios.";
+
+    }
+    // Validar o formato do e-mail
+    elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+
+        $error = "Por favor, introduza um e-mail válido.";
+
+    }
+    else {
+
+        try {
+
+            // Verificar se já existe um utilizador com o mesmo nome ou e-mail
+            $sqlVerifica = "SELECT id FROM administradores 
+                            WHERE nome_utilizador = :nome 
+                            OR email = :email";
+
+            $stmtVerifica = $conn->prepare($sqlVerifica);
+            $stmtVerifica->execute([
+                ':nome'  => $nome_utilizador,
+                ':email' => $email
+            ]);
+
+            if ($stmtVerifica->fetch()) {
+
+                $error = "Já existe um administrador com este nome de utilizador ou e-mail.";
+
+            } else {
+
+                // Criptografar a senha
+                $palavra_passe = password_hash($senha, PASSWORD_DEFAULT);
+
+                $ativo = 1;
+
+                $sql = "INSERT INTO administradores
+                        (nome_utilizador, palavra_passe, email, ativo)
+                        VALUES
+                        (:nome, :senha, :email, :ativo)";
+
+                $stmt = $conn->prepare($sql);
+
+                $query = $stmt->execute([
+                    ':nome'  => $nome_utilizador,
+                    ':senha' => $palavra_passe,
+                    ':email' => $email,
+                    ':ativo' => $ativo
+                ]);
+
+                if ($query) {
+                    $msg = "Administrador cadastrado com sucesso!";
+                } else {
+                    $error = "Algo correu mal. Por favor tente novamente.";
+                }
+
+                $stmt = null;
+            }
+
+            $stmtVerifica = null;
+
+        } catch (PDOException $e) {
+
+            $error = "Erro na base de dados: " . $e->getMessage();
+
+        }
+    }
+}
+?>
+
+
 <!doctype html>
 <html lang="pt-br">
   <head>
@@ -161,81 +253,169 @@
         </a>
         <!-- button Prinpal Usuarios -->
          <ul class="w-64 text-white">
-              <li class="list-none">
-                 <button
-                 onclick="toggleSubmenu('usersSubMenu')"
-                class="flex items-center gap-3 px-4 py-3 border-l-4 border-secondary-fixed text-secondary-fixed font-label-md text-label-md"
-                
-                 >
-                <span class="material-symbols-outlined">group</span>
-                Usuários
-              </button>
-              <!-- Submenu -->
-                <ul id="usersSubMenu" class="hidden flex-col ml-8 mt-2">
-                    <li>
-                    <a
-                        class="flex items-center gap-3 px-4 py-2 text-on-primary-container hover:text-on-primary hover:bg-primary-container/50 transition-colors font-label-md text-label-md"
-                        href="ad-administrador.php"
-                    >
-                        <span class="material-symbols-outlined">person_add</span>
-                        Cadastrar Administrador
-                    </a>
-                    </li>
-                    <li>
-                    <a
-                        class="flex items-center gap-3 px-4 py-2 text-on-primary-container hover:text-on-primary hover:bg-primary-container/50 transition-colors font-label-md text-label-md"
-                        href="gerenciar-administradores.php"
-                    >
-                        <span class="material-symbols-outlined">manage_accounts</span>
-                        Gerenciar Administradores
-                    </a>
-              </li>
-              
+                <li class="list-none">
+          <button
+            onclick="toggleSubmenu('submenuUsuarios')"
+            class="flex items-center gap-3 px-4 py-3 text-green-500 border-l-4 border-green-500 hover:text-on-primary hover:bg-primary-container/50 transition-colors font-label-md text-label-md"
+          >
+            <span class="material-symbols-outlined">people</span>
+            <span class="font-body-md">Usuários</span>
+          </button>
 
-         </ul>
-        <a
-          class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:text-on-primary hover:bg-primary-container/50 transition-colors font-label-md text-label-md"
-          href="#"
-        >
-          <span class="material-symbols-outlined">category</span>
-          Categoria
-        </a>
-        <a
-          class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:text-on-primary hover:bg-primary-container/50 transition-colors font-label-md text-label-md"
-          href="#"
-        >
-          <span class="material-symbols-outlined">account_tree</span>
+          <ul
+            id="submenuUsuarios"
+            class="max-h-0 overflow-hidden pl-20 transition-all duration-300"   >
+            <li>
+              <a href="gerenciar-administrador.php" class="block py-2 hover:text-green-600 transition">
+                Gerenciar Usuários
+              </a>
+              </li>
+              <li>
+              <a href="ad-administrador.php" class="block py-2 hover:text-green-600 transition">
+                Adicionar Usuário
+              </a>
+            </li>
+          </ul>
+        </li>
+        <!--Categorias-->
+        <li class="list-none">
+            <button
+                onclick="toggleSubmenu('submenuCategorias')"
+                class="flex items-center gap-3 px-4 py-3 text-on-primary-container   hover:text-on-primary hover:bg-primary-container/50 transition-colors font-label-md text-label-md"
+            >
+                <span class="material-symbols-outlined">category</span>
+                <span class="font-body-md">Categorias</span>
+            </button>
+    
+            <ul
+                id="submenuCategorias"
+                class="max-h-0 overflow-hidden pl-20 transition-all duration-300"   >
+                <li>
+                <a href="../categorias/gerenciar-categorias.php" class="block py-2 hover:text-green-600 transition">
+                    Gerenciar Categorias
+                </a>
+            </li>
+                <li>
+                <a href="../categorias/ad-categorias.php" class="block py-2 hover:text-green-600 transition">
+                    Adicionar Categoria
+                </a>
+                </li>
+
+            
+         </li>
+          </ul>
+            <!-- Subcategorias -->
+                 <li class="list-none">
+            <button
+                onclick="toggleSubmenu('submenuSubcategorias')"
+                class="flex items-center gap-3 px-4 py-3 text-on-primary-container   hover:text-on-primary hover:bg-primary-container/50 transition-colors font-label-md text-label-md"
+            >
+                
+                 <span class="material-symbols-outlined">account_tree</span>
           Subcategoria
-        </a>
-        <a
-          class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:text-on-primary hover:bg-primary-container/50 transition-colors font-label-md text-label-md"
-          href="#"
-        >
-          <span class="material-symbols-outlined">article</span>
-          Publicação
-        </a>
-        <a
-          class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:text-on-primary hover:bg-primary-container/50 transition-colors font-label-md text-label-md"
-          href="#"
-        >
-          <span class="material-symbols-outlined">description</span>
-          Página
-        </a>
-        <a
-          class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:text-on-primary hover:bg-primary-container/50 transition-colors font-label-md text-label-md"
-          href="#"
-        >
-          <span class="material-symbols-outlined">comment</span>
-          Comentários
-        </a>
+            </button>
+    
+            <ul
+                id="submenuSubcategorias"
+                class="max-h-0 overflow-hidden pl-20 transition-all duration-300"   >
+                <li>
+                <a href="../subcategorias/gerenciar-subcategorias.php" class="block py-2 hover:text-green-600 transition">
+                    Gerenciar Subcategorias
+                </a>
+                </li>
+                <li>
+                <a href="../subcategorias/ad-subcategorias.php" class="block py-2 hover:text-green-600 transition">
+                    Adicionar Subcategoria
+                </a>
+                </li>
+           
+              
+      </ul>
+       
+          <!---Publicações-->
+                <li class="list-none">
+            <button
+                onclick="toggleSubmenu('submenuPublicacoes')"
+                class="flex items-center gap-3 px-4 py-3 text-on-primary-container   hover:text-on-primary hover:bg-primary-container/50 transition-colors font-label-md text-label-md"
+            >
+                <span class="material-symbols-outlined">article</span>
+                <span class="font-body-md">Publicações</span>
+            </button>
+            <!-- Submenu Publicações -->
+            <ul
+                id="submenuPublicacoes"
+                class="max-h-0 overflow-hidden pl-20 transition-all duration-300"   >
+                <li>
+                <a href="../publicacoes/gerenciar-publicacoes.php" class="block py-2 hover:text-green-600 transition">
+                    Gerenciar Publicações
+                </a>
+                </li>
+                <li>
+                <a href="../publicacoes/publications.php" class="block py-2 hover:text-green-600 transition">
+                    Adicionar Publicação
+                </a>
+                </li>
+                <li>
+                <a href="../publicacoes/lixeira.php" class="block py-2 hover:text-green-600 transition">
+                    Lixeira
+                </a>
+                </li>
+            </ul>
+        </li>
+        <!---Paginas-->
+        <li class="list-none">
+            <button
+                onclick="toggleSubmenu('submenuPaginas')"
+                class="flex items-center gap-3 px-4 py-3 text-on-primary-container   hover:text-on-primary hover:bg-primary-container/50 transition-colors font-label-md text-label-md"
+            >
+                <span class="material-symbols-outlined">description</span>
+                <span class="font-body-md">Páginas</span>
+            </button>
+            <!-- Submenu Páginas -->
+            <ul
+                id="submenuPaginas"
+                class="max-h-0 overflow-hidden pl-20 transition-all duration-300"   >
+                <li>
+                <a href="../paginas/gerenciar-paginas.php" class="block py-2 hover:text-green-600 transition">
+                    Contato
+                </a>
+                </li>
+                <li>
+                <a href="../paginas/ad-paginas.php" class="block py-2 hover:text-green-600 transition">
+                    Sobre Nós
+                </a>
+                </li>
+            </ul>
+        </li>
+        <!---Comentários-->
+        <li class="list-none">
+            <button
+                onclick="toggleSubmenu('submenuComentarios')"
+                class="flex items-center gap-3 px-4 py-3 text-on-primary-container   hover:text-on-primary hover:bg-primary-container/50 transition-colors font-label-md text-label-md"
+            >
+                <span class="material-symbols-outlined">comment</span>
+                <span class="font-body-md">Comentários</span>
+            </button>
+            <!-- Submenu Comentários -->
+            <ul
+                id="submenuComentarios"
+                class="max-h-0 overflow-hidden pl-20 transition-all duration-300"   >
+                <li>
+                <a href="../comentarios/gerenciar-comentarios.php" class="block py-2 hover:text-green-600 transition">
+                    Gerenciar Comentários
+                </a>
+                </li>
+            </ul>
+        </li>
       </nav>
       <div class="px-6 mt-auto">
-        <button
+        <a
+          href="../php/controllers/logoutControllers.php"
           class="w-full bg-secondary-fixed text-on-secondary-fixed py-3 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all"
         >
-          <span class="material-symbols-outlined">add</span>
-          Nova Publicação
-        </button>
+          <span class="material-symbols-outlined">logOut</span>
+          Sair
+      </a>
       </div>
     </aside>
     <!-- Main Content Wrapper -->
@@ -246,15 +426,7 @@
       >
         <div class="flex items-center flex-1">
           <div class="relative w-full max-w-md">
-            <span
-              class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant"
-              >search</span
-            >
-            <input
-              class="w-full bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-label-md focus:ring-2 focus:ring-secondary-fixed"
-              placeholder="Pesquisar..."
-              type="text"
-            />
+            
           </div>
         </div>
         <div class="flex items-center gap-4">
@@ -280,32 +452,34 @@
           </div>
         </div>
       </header>
+  <!-- Mensagens -->
+<?php if (!empty($msg)) { ?>
+    
+      <div class="alert alert-success w-[390px] bg-green-100 border border-green-400 text-green-700 px-4 py-3 m-4 rounded relative" role="alert">
+          <strong>Sucesso!</strong> <?php echo htmlentities($msg); ?>
+      </div>
+      <?php } ?>
+      
+      <?php if (!empty($error)) { ?>
+      <div class="alert alert-danger w-[390px] bg-red-100 border border-red-400 text-red-700 px-4 py-3 m-4 rounded relative" role="alert">
+          <strong>Erro!</strong> <?php echo htmlentities($error); ?>
+      
+    </div>
+<?php } ?>
       <!-- Page Canvas -->
       <main class="flex-1 p-container-padding">
         <!-- Breadcrumb & Header -->
         <div class="mb-stack-lg">
-          <nav
-            class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md mb-2"
-          >
-            <a class="hover:text-primary" href="#">Admin</a>
-            <span class="material-symbols-outlined text-[16px]"
-              >chevron_right</span
-            >
-            <a class="hover:text-primary" href="#">Administradores</a>
-            <span class="material-symbols-outlined text-[16px]"
-              >chevron_right</span
-            >
-            <span class="text-primary font-bold">Cadastrar Administrador</span>
-          </nav>
+        
           <h2 class="font-headline-lg text-headline-lg text-on-surface">
             Cadastrar Administrador
           </h2>
         </div>
         <!-- Content Grid / Form Card -->
         <div class="grid grid-cols-12 gap-8">
-          <div class="col-span-12 lg:col-span-8 xl:col-span-6">
+          <div class="col-span-12 lg:col-span-10 xl:col-span-6">
             <div
-              class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg shadow-sm hover:shadow-md transition-shadow"
+              class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-lg shadow-sm hover:shadow-md transition-shadow text"
             >
               <div class="mb-stack-md flex items-center gap-3">
                 <div
@@ -313,7 +487,7 @@
                 >
                   <span class="material-symbols-outlined">person_add</span>
                 </div>
-                <div>
+                <div class="flex flex-col justify-center align-center">
                   <h3 class="font-headline-md text-headline-md text-on-surface">
                     Novo Administrador
                   </h3>
@@ -323,7 +497,7 @@
                   </p>
                 </div>
               </div>
-              <form class="space-y-6">
+              <form method="POST"  class="space-y-6">
                 <div class="space-y-2">
                   <label
                     class="block font-label-md text-label-md text-on-surface-variant"
@@ -340,6 +514,7 @@
                       id="username"
                       placeholder="Nome do utilizador"
                       type="text"
+                       name="username"
                     />
                   </div>
                 </div>
@@ -359,6 +534,7 @@
                       id="email"
                       placeholder="Email"
                       type="email"
+                      name="email"
                     />
                   </div>
                 </div>
@@ -378,29 +554,21 @@
                       id="password"
                       placeholder="Senha"
                       type="password"
+                      name="senha"
                     />
-                    <button
-                      class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-primary"
-                      type="button"
-                    >
-                      <span class="material-symbols-outlined">visibility</span>
-                    </button>
+                   
                   </div>
                   <p
                     class="text-caption font-caption text-on-surface-variant/70"
                   >
-                    A senha deve conter no mínimo 8 caracteres, letras e
-                    números.
+              
                   </p>
                 </div>
                 <div class="pt-4">
                   <button
-                    class="w-full h-[48px] bg-secondary-fixed text-on-secondary-fixed font-headline-md text-label-md rounded-lg flex items-center justify-center gap-2 hover:brightness-105 active:scale-[0.98] transition-all shadow-sm"
+                    class="w-full h-[48px] bg-green-500 text-on-secondary-fixed font-headline-md text-label-md rounded-lg flex items-center justify-center gap-2 hover:brightness-140 active:scale-[1] transition-all shadow-sm"
                     type="submit"
-                    style="
-                      background-color: rgb(0, 255, 157);
-                      color: rgb(0, 33, 22);
-                    "
+                  
                   >
                     <span class="material-symbols-outlined">save</span>
                     Salvar Administrador
@@ -409,14 +577,9 @@
               </form>
             </div>
           </div>
-          <!-- Info Sidebar (Decorative/Contextual) -->
-          <div class="hidden xl:block xl:col-span-5 col-start-8"></div>
-        </div>
-        <!-- Reference Image Section (Enhanced Display) -->
-        <div class="mt-stack-lg border-t border-outline-variant pt-stack-md">
-          <div
-            class="rounded-xl overflow-hidden border border-outline-variant opacity-60 hover:opacity-100 transition-opacity"
-          ></div>
+        
+       
+          
         </div>
       </main>
       <!-- Footer -->
@@ -487,37 +650,37 @@ function toggleSubmenu(id) {
         }
 
         // Simple form submit animation
-        const form = document.querySelector("form");
-        form.addEventListener("submit", (e) => {
-          e.preventDefault();
-          const btn = form.querySelector('button[type="submit"]');
-          const originalContent = btn.innerHTML;
-          btn.innerHTML =
-            '<span class="material-symbols-outlined animate-spin">refresh</span> Salvando...';
-          btn.disabled = true;
-          btn.classList.add("opacity-70", "cursor-not-allowed");
+    //const form = document.querySelector("form");
+       // form.addEventListener("submit", (e) => {
+         // e.preventDefault();
+         // const btn = form.querySelector('button[type="submit"]');
+        //  const originalContent = btn.innerHTML;
+         // btn.innerHTML =
+         //   '<span class="material-symbols-outlined animate-spin">refresh</span> Salvando...';
+         // btn.disabled = true;
+         // btn.classList.add("opacity-70", "cursor-not-allowed");
 
-          setTimeout(() => {
-            btn.innerHTML =
-              '<span class="material-symbols-outlined">check_circle</span> Administrador Salvo!';
-            btn.classList.remove("bg-secondary-fixed");
-            btn.classList.add("bg-green-600", "text-white");
+          //setTimeout(() => {
+           // btn.innerHTML =
+           //   '<span class="material-symbols-outlined">check_circle</span> Administrador Salvo!';
+           // btn.classList.remove("bg-secondary-fixed");
+           // btn.classList.add("bg-green-600", "text-white");
 
-            setTimeout(() => {
-              btn.innerHTML = originalContent;
-              btn.disabled = false;
-              btn.classList.remove(
-                "opacity-70",
-                "cursor-not-allowed",
-                "bg-green-600",
-                "text-white",
-              );
-              btn.classList.add("bg-secondary-fixed");
-              form.reset();
-            }, 2000);
-          }, 1500);
-        });
-      });
+           // setTimeout(() => {
+           //   btn.innerHTML = originalContent;
+           //   btn.disabled = false;
+           //   btn.classList.remove(
+           //     "opacity-70",
+           //     "cursor-not-allowed",
+           //     "bg-green-600",
+           //     "text-white",
+           //   );
+           //   btn.classList.add("bg-secondary-fixed");
+           //   form.reset();
+           // }, 2000);
+         // }, 1500);});
+     
+});
     </script>
   </body>
 </html>

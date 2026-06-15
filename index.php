@@ -122,95 +122,7 @@ if($categoria > 0){
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Public+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            "colors": {
-                    "tertiary": "#202324",
-                    "on-surface-variant": "#444652",
-                    "on-tertiary-fixed-variant": "#454748",
-                    "on-error-container": "#93000a",
-                    "on-error": "#ffffff",
-                    "on-surface": "#181c20",
-                    "outline": "#747683",
-                    "primary": "#001d59",
-                    "tertiary-container": "#353839",
-                    "on-tertiary-container": "#9fa1a2",
-                    "inverse-on-surface": "#eef1f6",
-                    "surface-container": "#ebeef3",
-                    "primary-container": "#003087",
-                    "tertiary-fixed-dim": "#c5c7c8",
-                    "tertiary-fixed": "#e1e3e4",
-                    "surface": "#f7f9ff",
-                    "outline-variant": "#c4c6d4",
-                    "on-primary-fixed": "#00174b",
-                    "surface-container-low": "#f1f4f9",
-                    "secondary": "#006e28",
-                    "on-secondary-fixed-variant": "#00531c",
-                    "on-secondary-fixed": "#002107",
-                    "secondary-container": "#82fc90",
-                    "inverse-surface": "#2d3135",
-                    "surface-bright": "#f7f9ff",
-                    "error-container": "#ffdad6",
-                    "on-secondary-container": "#00752a",
-                    "surface-container-high": "#e5e8ee",
-                    "on-background": "#181c20",
-                    "surface-container-highest": "#e0e3e8",
-                    "surface-tint": "#3959b0",
-                    "on-secondary": "#ffffff",
-                    "surface-dim": "#d7dadf",
-                    "on-tertiary": "#ffffff",
-                    "secondary-fixed": "#82fc90",
-                    "secondary-fixed-dim": "#65df77",
-                    "surface-variant": "#e0e3e8",
-                    "on-primary": "#ffffff",
-                    "primary-fixed-dim": "#b4c5ff",
-                    "on-primary-container": "#7f9df8",
-                    "surface-container-lowest": "#ffffff",
-                    "primary-fixed": "#dbe1ff",
-                    "on-tertiary-fixed": "#191c1d",
-                    "background": "#f7f9ff",
-                    "on-primary-fixed-variant": "#1c4197",
-                    "inverse-primary": "#b4c5ff",
-                    "error": "#ba1a1a"
-            },
-            "borderRadius": {
-                    "DEFAULT": "0.125rem",
-                    "lg": "0.25rem",
-                    "xl": "0.5rem",
-                    "full": "0.75rem"
-            },
-            "spacing": {
-                    "margin-page": "40px",
-                    "stack-xl": "64px",
-                    "gutter": "24px",
-                    "container-max": "1280px",
-                    "stack-lg": "32px",
-                    "stack-md": "16px",
-                    "stack-sm": "8px"
-            },
-            "fontFamily": {
-                    "headline-md": ["Inter"],
-                    "label-sm": ["Inter"],
-                    "headline-lg": ["Inter"],
-                    "body-lg": ["Public Sans"],
-                    "display-lg": ["Inter"],
-                    "body-md": ["Public Sans"]
-            },
-            "fontSize": {
-                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
-                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
-                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
-                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
-                    "display-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "700"}],
-                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
-            }
-          },
-        },
-      }
-    </script>
+<link rel="stylesheet" href="css/output.css">
 <style>
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -221,17 +133,17 @@ if($categoria > 0){
 </head>
 <body class="bg-background text-on-surface font-body-md antialiased">
 <!-- TopNavBar -->
-<header class="fixed top-0 w-full z-50 bg-surface/95 backdrop-blur-md px-margin-page py-4 flex justify-between items-center  mx-auto border-b border-outline-variant dark:border-on-tertiary-fixed-variant">
+<header class="fixed top-0 w-full z-50 bg-surface/95 backdrop-blur-md px-margin-page py-4 flex justify-between items-center  mx-auto border-b border-outline-variant ">
 <div class="flex items-center justify-between gap-8">
 <span class="font-headline-md text-primary dark:text-primary-fixed-dim font-bold tracking-tight">IPN</span>
 <button id="menu-toggle" class="md:hidden text-on-surface-variant text-2xl">
   ☰
 </button>
-<nav id="menu" class="hidden md:flex gap-6">
-<a class="text-on-surface-variant dark:text-on-tertiary-container font-medium hover:text-primary transition-colors duration-200 font-label-sm text-label-sm" href="curso.html">Cursos</a>
-<a class="text-on-surface-variant dark:text-on-tertiary-container font-medium hover:text-primary transition-colors duration-200 font-label-sm text-label-sm" href="sobre.php">Sobre Nós</a>
+<nav id="menu" class="hidden md:flex gap-6 ">
+<a class=" text-black dark:text-on-tertiary-container font-medium hover:text-primary transition-colors duration-200 font-label-sm text-label-sm" href="curso.html">Cursos</a>
+<a class="text-black dark:text-on-tertiary-container font-medium hover:text-primary transition-colors duration-200 font-label-sm text-label-sm" href="sobre.php">Sobre Nós</a>
 <a class="text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed pb-1 font-bold font-label-sm text-label-sm" href="index.php">Notícias</a>
-<a class="text-on-surface-variant dark:text-on-tertiary-container font-medium hover:text-primary transition-colors duration-200 font-label-sm text-label-sm" href="contactos.html">Contacto</a>
+<a class="text-black dark:text-on-tertiary-container font-medium hover:text-primary transition-colors duration-200 font-label-sm text-label-sm" href="contactos.html">Contacto</a>
 
   
 </button>
@@ -427,7 +339,7 @@ class="absolute right-4 top-3 text-primary">
 </div>
 </main>
 <!-- Footer -->
-<footer class="bg-tertiary dark:bg-tertiary-container w-full py-stack-lg px-margin-page flex flex-col border-t border-outline-variant dark:border-on-tertiary-fixed-variant">
+<footer class="bg-blue-950/95 text-white dark:bg-tertiary-container w-full py-stack-lg px-margin-page flex flex-col border-t border-outline-variant dark:border-on-tertiary-fixed-variant">
 <div class="max-w-container-max mx-auto w-full grid grid-cols-1 md:grid-cols-4 gap-gutter mb-stack-lg text-on-tertiary">
 <div class="col-span-1 md:col-span-1">
 <span class="font-headline-md text-on-tertiary dark:text-on-tertiary-container font-bold block mb-4">IPN</span>

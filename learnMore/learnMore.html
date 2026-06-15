@@ -28,29 +28,33 @@
     }
 
     .hero-overlay{
-      background:
-      linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.45)),
-      url('https://i1.wp.com/www.colegiopraxis.com.br/wp-content/uploads/2021/04/inform.jpg?resize=1200%2C600&ssl=1');
+  background:
+  linear-gradient(
+  135deg,
+  rgba(2,6,23,.85),
+  rgba(29, 79, 216, 0.39)
+  ),url('https://i1.wp.com/www.colegiopraxis.com.br/wp-content/uploads/2021/04/inform.jpg?resize=1200%2C600&ssl=1');
+  
 
-      background-size:cover;
-      background-position:center;
-      height:60vh;
-    }
-    #content{
-      width:1200px;
-    }
-    #sobre{
-      
-      width: 800px;
-    }
+  background-size:cover;
+  background-position:center;
+  min-height:70vh;
+}
+   #content{
+  max-width:1200px;
+  width:100%;
+}
+
+#sobre{
+  width:100%;
+}
   </style>
 </head>
 
 <body class="font-sans text-gray-800">
 
 <!-- NAVBAR -->
-<nav class="fixed top-0 left-0 w-full
-  bg-white  border-b border-gray-200">
+<nav class="fixed top-0 left-0 w-full bg-white border-b border-gray-200 shadow-sm z-50">
 
   <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
 
@@ -112,8 +116,7 @@
 </section>
 
 <!-- CONTEÚDO -->
-<main id="content
-" class="max-w-7xl  mx-auto px-6 py-16">
+<main id="content" class="max-w-7xl  mx-auto px-6 py-16">
 
   <!-- GRID -->
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
@@ -124,11 +127,11 @@
       <!-- SOBRE -->
       <section id="sobre" class="bg-white rounded-2xl shadow-sm p-8 mb-8">
 
-        <h2 class="text-3xl font-bold text-blue-700 mb-6">
+        <h2 class="text-3xl font-bold p-3 text-blue-700 mb-6">
           Sobre o Curso
         </h2>
 
-        <p class="text-gray-600  leading-8">
+        <p class="text-gray-600 p-3 leading-8">
           O curso Técnico de Informática prepara os estudantes para atuar
           no desenvolvimento tecnológico, suporte técnico, programação,
           manutenção de computadores, redes e sistemas informáticos.
@@ -140,13 +143,14 @@
       </section>
 
       <!-- BENEFÍCIOS -->
-      <section id="beneficios" class="bg-white rounded-2xl shadow-sm p-8 mb-8">
+       
+      <section  class="bg-white rounded-2xl shadow-sm mb-8 border  hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
 
         <h2 class="text-3xl font-bold text-blue-700 mb-6">
           Benefícios do Curso
         </h2>
 
-        <div class="grid md:grid-cols-2 gap-6">
+        <div class="grid md:grid-cols-2 gap-6 p-6">
 
           <div class="border rounded-xl p-5">
             <span class="material-symbols-outlined text-blue-700 text-4xl">
