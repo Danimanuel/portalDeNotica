@@ -1,36 +1,52 @@
 <?php
 session_start();
- include '../php/conection.php';
+include '../php/conection.php';
 
-if(strlen($_SESSION['administrador_id'])==0){
+if (strlen($_SESSION['administrador_id']) == 0) {
     header('location:index.php');
     exit();
 }
 
-else{
+/* =========================
+   MENSAGENS
+========================= */
+$msg = "";
+$err = "";
 
-// Mover para lixeira
-if(isset($_GET['action']) && $_GET['action']=='del' && isset($_GET['rid'])){
-    $id=intval($_GET['rid']);
-    mysqli_query($con,"UPDATE administradores SET ativo='0' WHERE id='$id'");
-    $msg="Administrador movido para a lixeira.";
+/* =========================
+   AÇÕES
+========================= */
+
+// Lixeira (soft delete)
+if (isset($_GET['action']) && $_GET['action'] == 'del' && isset($_GET['rid'])) {
+    $id = intval($_GET['rid']);
+    $conn->query("UPDATE administradores SET ativo = 0 WHERE id = $id");
+    $msg = "Administrador movido para a lixeira.";
 }
 
 // Restaurar
-if(isset($_GET['resid'])){
-    $id=intval($_GET['resid']);
-    mysqli_query($con,"UPDATE administradores SET ativo='1' WHERE id='$id'");
-    $msg="Administrador restaurado com sucesso!";
+if (isset($_GET['action']) && $_GET['action'] == 'restore' && isset($_GET['rid'])) {
+    $id = intval($_GET['rid']);
+    $conn->query("UPDATE administradores SET ativo = 1 WHERE id = $id");
+    $msg = "Administrador restaurado com sucesso!";
 }
 
-// Excluir permanente
-if(isset($_GET['action']) && $_GET['action']=='parmdel' && isset($_GET['rid'])){
-    $id=intval($_GET['rid']);
-    mysqli_query($con,"DELETE FROM administradores WHERE id='$id'");
-    $delmsg="Administrador excluído permanentemente.";
+// Eliminar permanente
+if (isset($_GET['action']) && $_GET['action'] == 'delete' && isset($_GET['rid'])) {
+    $id = intval($_GET['rid']);
+    $conn->query("DELETE FROM administradores WHERE id = $id");
+    $msg = "Administrador eliminado permanentemente.";
 }
 
-}
+/* =========================
+   LISTAGEM
+========================= */
+
+// ativos
+$adminsAtivos = $conn->query("SELECT * FROM administradores WHERE ativo = 1 ORDER BY id DESC");
+
+// lixeira
+$adminsLixeira = $conn->query("SELECT * FROM administradores WHERE ativo = 0 ORDER BY id DESC");
 ?>
 
 <!DOCTYPE html><html class="light" lang="pt-PT"><head>
@@ -48,7 +64,7 @@ if(isset($_GET['action']) && $_GET['action']=='parmdel' && isset($_GET['rid'])){
                 extend: {
                     "colors": {
                         "tertiary-fixed": "#65fade",
-                        "inverse-surface": "#2e3132",
+                        "inverse-surface": "#1e293b",
                         "on-secondary-fixed-variant": "#41474e",
                         "on-tertiary-container": "#f4fffa",
                         "on-secondary-container": "#5f656c",
@@ -157,7 +173,7 @@ if(isset($_GET['action']) && $_GET['action']=='parmdel' && isset($_GET['rid'])){
 <aside class="fixed left-0 top-0 h-screen w-[260px] bg-inverse-surface dark:bg-on-secondary-fixed-variant border-r border-outline-variant flex flex-col z-50">
 <div class="p-6">
 <h1 class="font-title-sm text-title-sm font-bold text-on-primary">IPN Portal</h1>
-<p class="text-[12px] text-outline-variant uppercase tracking-widest mt-1">Administração</p>
+
 </div>
 <nav class="flex-1 flex flex-col">
 
@@ -182,7 +198,7 @@ if(isset($_GET['action']) && $_GET['action']=='parmdel' && isset($_GET['rid'])){
 
     <ul
       id="submenuUsuarios"
-      class="max-h-0 overflow-hidden pl-20 transition-all duration-300"
+      class="max-h-0 overflow-hidden text-white pl-20 transition-all duration-300"
     >
       <li>
         <a href="gerenciar-administrador.php" class="block py-2 hover:text-green-600 transition">
@@ -209,7 +225,7 @@ if(isset($_GET['action']) && $_GET['action']=='parmdel' && isset($_GET['rid'])){
 
     <ul
       id="submenuCategorias"
-      class="max-h-0 overflow-hidden pl-20 transition-all duration-300"
+      class="max-h-0 overflow-hidden text-white pl-20 transition-all duration-300"
     >
       <li>
         <a href="../categorias/gerenciar-categorias.php" class="block py-2 hover:text-green-600 transition">
@@ -236,7 +252,7 @@ if(isset($_GET['action']) && $_GET['action']=='parmdel' && isset($_GET['rid'])){
 
     <ul
       id="submenuSubcategorias"
-      class="max-h-0 overflow-hidden pl-20 transition-all duration-300"
+      class="max-h-0 overflow-hidden text-white pl-20 transition-all duration-300"
     >
       <li>
         <a href="../subcategorias/gerenciar-subcategorias.php" class="block py-2 hover:text-green-600 transition">
@@ -263,7 +279,7 @@ if(isset($_GET['action']) && $_GET['action']=='parmdel' && isset($_GET['rid'])){
 
     <ul
       id="submenuPublicacoes"
-      class="max-h-0 overflow-hidden pl-20 transition-all duration-300"
+      class="max-h-0 overflow-hidden pl-20 text-white transition-all duration-300"
     >
       <li>
         <a href="../publicacoes/gerenciar-publicacoes.php" class="block py-2 hover:text-green-600 transition">
@@ -295,7 +311,7 @@ if(isset($_GET['action']) && $_GET['action']=='parmdel' && isset($_GET['rid'])){
 
     <ul
       id="submenuPaginas"
-      class="max-h-0 overflow-hidden pl-20 transition-all duration-300"
+      class="max-h-0 text-white overflow-hidden pl-20 transition-all duration-300"
     >
       <li>
         <a href="../paginas/gerenciar-paginas.php" class="block py-2 hover:text-green-600 transition">
@@ -322,7 +338,7 @@ if(isset($_GET['action']) && $_GET['action']=='parmdel' && isset($_GET['rid'])){
 
     <ul
       id="submenuComentarios"
-      class="max-h-0 overflow-hidden pl-20 transition-all duration-300"
+      class="max-h-0 overflow-hidden text-white pl-20 transition-all duration-300"
     >
       <li>
         <a href="../comentarios/gerenciar-comentarios.php" class="block py-2 hover:text-green-600 transition">
@@ -379,15 +395,13 @@ if(isset($_GET['action']) && $_GET['action']=='parmdel' && isset($_GET['rid'])){
 </div>
 </div>
 <!-- Success Alert -->
-<div class="mb-8 p-4 bg-error-container/30 border border-error-container rounded-lg flex items-center gap-4 animate-in fade-in slide-in-from-top duration-500">
-<div class="h-10 w-10 bg-error-container rounded-full flex items-center justify-center text-on-error-container">
-<span class="material-symbols-outlined">delete_sweep</span>
+<?php if($msg != ""): ?>
+<div class="mb-8 p-4 bg-green-100 border border-green-300 rounded-lg flex items-center gap-4">
+    <span class="material-symbols-outlined text-green-600">check_circle</span>
+    <p class="text-green-800 font-semibold"><?= $msg ?></p>
 </div>
-<div>
-<p class="text-on-error-container font-semibold font-body-md"><span class="text-error font-bold">Excluído!</span> Administrador excluído permanentemente.</p>
-</div>
-<button class="ml-auto text-on-error-container hover:opacity-70">
-<span class="material-symbols-outlined">close</span>
+<?php endif; ?>
+
 </button>
 </div>
 <!-- Main Table Section -->
@@ -442,28 +456,42 @@ if(isset($_GET['action']) && $_GET['action']=='parmdel' && isset($_GET['rid'])){
 </tr>
 </thead>
 <tbody class="divide-y divide-outline-variant bg-white">
-<tr class="hover:bg-surface-container-low transition-colors group">
-<td class="px-6 py-4 font-body-md text-on-surface">1</td>
-<td class="px-6 py-4">
-<div class="flex items-center gap-3">
-<div class="h-8 w-8 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-bold text-[12px]">AD</div>
-<span class="font-semibold text-primary">admin</span>
-</div>
-</td>
-<td class="px-6 py-4 font-body-md text-on-surface-variant">admin@gmail.com</td>
-<td class="px-6 py-4 font-body-md text-on-surface-variant">2020-03-27 17:51:00</td>
-<td class="px-6 py-4 font-body-md text-on-surface-variant">2026-05-30 11:18:13</td>
-<td class="px-6 py-4">
-<div class="flex items-center justify-center gap-2">
-<button class="h-9 w-9 flex items-center justify-center rounded-lg bg-tertiary-fixed text-on-tertiary-fixed-variant hover:bg-tertiary-container hover:text-white transition-all shadow-sm">
-<span class="material-symbols-outlined text-[18px]">edit</span>
-</button>
-<button class="h-9 w-9 flex items-center justify-center rounded-lg bg-error-container text-on-error-container hover:bg-error hover:text-white transition-all shadow-sm">
-<span class="material-symbols-outlined text-[18px]">delete</span>
-</button>
-</div>
-</td>
+<?php while($row = $adminsAtivos->fetch(PDO::FETCH_ASSOC)): ?>
+<tr class="hover:bg-surface-container-low transition-colors">
+
+    <td class="px-6 py-4"><?= $row['id'] ?></td>
+
+    <td class="px-6 py-4">
+        <div class="flex items-center gap-3">
+            <div class="h-8 w-8 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-bold text-[12px]">
+                <?= strtoupper(substr($row['nome_utilizador'],0,2)) ?>
+            </div>
+            <span class="font-semibold text-primary"><?= $row['nome_utilizador'] ?></span>
+        </div>
+    </td>
+
+    <td class="px-6 py-4"><?= $row['email'] ?></td>
+    <td class="px-6 py-4"><?= $row['data_criacao'] ?></td>
+    <td class="px-6 py-4"><?= $row['data_atualizacao'] ?></td>
+
+    <td class="px-6 py-4 text-center flex justify-center gap-2">
+
+        <!-- Edit -->
+        <a href="edit-admin.php?id=<?= $row['id'] ?>"
+           class="h-9 w-9 flex items-center justify-center rounded-lg bg-blue-500 text-white">
+            ✏️
+        </a>
+
+        <!-- Delete (para lixeira) -->
+        <a href="?action=del&rid=<?= $row['id'] ?>"
+           onclick="return confirm('Mover para lixeira?')"
+           class="h-9 w-9 flex items-center justify-center rounded-lg bg-red-500 text-white">
+            🗑️
+        </a>
+
+    </td>
 </tr>
+<?php endwhile; ?>
 </tbody>
 </table>
 </div>
@@ -527,13 +555,47 @@ if(isset($_GET['action']) && $_GET['action']=='parmdel' && isset($_GET['rid'])){
                     <th class="px-6 py-4 font-semibold text-body-md uppercase tracking-wider text-center">Ações</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-outline-variant bg-white">
-                <tr>
-                    <td colspan="6" class="px-6 py-12 text-center text-on-surface-variant font-body-md italic">
-                        A lixeira está vazia.
-                    </td>
-                </tr>
-            </tbody>
+           <tbody class="divide-y divide-outline-variant bg-white">
+
+<?php if($adminsLixeira->rowCount() > 0): ?>
+
+<?php while($row = $adminsLixeira->fetch(PDO::FETCH_ASSOC)): ?>
+<tr>
+
+    <td class="px-6 py-4"><?= $row['id'] ?></td>
+    <td class="px-6 py-4"><?= $row['nome_utilizador'] ?></td>
+    <td class="px-6 py-4"><?= $row['email'] ?></td>
+    <td class="px-6 py-4"><?= $row['data_criacao'] ?></td>
+    <td class="px-6 py-4"><?= $row['data_atualizacao'] ?></td>
+
+    <td class="px-6 py-4 text-center flex justify-center gap-2">
+
+        <!-- Restaurar -->
+        <a href="?action=restore&rid=<?= $row['id'] ?>"
+           class="bg-green-500 text-white px-3 py-1 rounded">
+            Restaurar
+        </a>
+
+        <!-- Delete definitivo -->
+        <a href="?action=delete&rid=<?= $row['id'] ?>"
+           onclick="return confirm('Eliminar permanentemente?')"
+           class="bg-red-600 text-white px-3 py-1 rounded">
+            Eliminar
+        </a>
+
+    </td>
+</tr>
+<?php endwhile; ?>
+
+<?php else: ?>
+<tr>
+    <td colspan="6" class="text-center py-10 text-gray-500">
+        A lixeira está vazia.
+    </td>
+</tr>
+<?php endif; ?>
+
+</tbody>
         </table>
     </div>
     <div class="p-6 border-t border-outline-variant bg-surface-container-lowest flex items-center justify-between">
@@ -546,26 +608,6 @@ if(isset($_GET['action']) && $_GET['action']=='parmdel' && isset($_GET['rid'])){
 </div>
 </div>
 </main>
-<!-- Micro-interaction Scripts -->
-<script>
-        // Placeholder for future sorting/filtering logic
-        document.querySelectorAll('th').forEach(header => {
-            header.addEventListener('click', () => {
-                const icon = header.querySelector('.material-symbols-outlined');
-                if (icon) {
-                    icon.textContent = icon.textContent === 'expand_more' ? 'expand_less' : 'expand_more';
-                }
-            });
-        });
-
-        // Basic Alert dismissal
-        document.querySelector('.ml-auto.text-on-error-container')?.addEventListener('click', function() {
-            this.closest('.mb-8.p-4').style.opacity = '0';
-            setTimeout(() => {
-                this.closest('.mb-8.p-4').style.display = 'none';
-            }, 300);
-        });
-    </script>
         <script src="../js/menu.js"></script>
 
 

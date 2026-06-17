@@ -132,6 +132,21 @@ if(!isset($_SESSION['administrador_id'])){
 <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
 <span class="font-body-md text-body-md ">Paniel</span>
 </a>
+  <li class="list-none">
+  <!---Botao usuarios----> 
+
+    <button
+    onclick="toggleSubmenu('submenuCategorias')"
+    class="flex items-center justify-between w-full border-l-4 border-secondary text-green-400 bg-surface-container-highest/10 gap-md py-md px-lg   transition-colors duration-200"
+  
+    <div class="flex items-center gap-md">
+      <span class="material-symbols-outlined">category</span>
+      <span class="font-medium">Categorias</span>
+    </div>
+
+    <span id="icon-submenuCategorias">⌄</span>
+  </button>
+  <li>
  <li class="list-none">
 
   <!-- Botão principal --> 
